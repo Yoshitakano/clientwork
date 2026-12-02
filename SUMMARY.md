@@ -1,3 +1,6 @@
+## 2026-12-03 08:08 JST (実行エラー・47日連続)
+ネットワークポリシーにより crowdworks.jp への接続が本日もブロックされています(curl: CONNECTトンネル失敗/403、proxy応答: "agent proxy: no rule or network setting allows this host"、host=crowdworks.jp:443)。get_environmentで確認した現行設定も network.type="limited", allowed_hosts=[] のままで変化なし。47日(約6週間半)連続で同じ事象のため、案件検索を実行できませんでした。update_environmentによる許可ドメイン追加は、自動実行中は承認者がいないため過去46日間一度も成功していないため、今回は再試行していません。なお、今回のセッション開始時もリポジトリがHEAD detached状態(ローカルmainがorigin/mainの1コミット分遅れ)だったため、`git checkout main`→fast-forwardでブランチを復旧してから記録しています(作業内容に影響なし、origin/mainと一致済み)。解決には、人が環境設定(セッションのタイトルバーの環境メニュー → Edit → Network access)で crowdworks.jp を許可ドメインに追加する必要があります。詳細: https://code.claude.com/docs/en/cloud-environments#network-access
+
 ## 2026-12-02 08:08 JST (実行エラー・46日連続)
 ネットワークポリシーにより crowdworks.jp への接続が本日もブロックされています(プリインストール済みPlaywright/Chromiumでpage.gotoを実行 → `net::ERR_TUNNEL_CONNECTION_FAILED`、proxy応答: "agent proxy: no rule or network setting allows this host"、host=crowdworks.jp:443)。get_environmentで確認した現行設定も network.type="limited", allowed_hosts=[] のままで変化なし。update_environmentによる許可ドメイン追加は、自動実行中は承認者がいないため過去45日間一度も成功していないため、今回は再試行していません。46日(6週間半超)連続で同じ事象のため、案件検索を実行できませんでした。リポジトリの状態は正常(HEAD detachedなし、origin/mainと一致)でした。解決には、人が環境設定(セッションのタイトルバーの環境メニュー → Edit → Network access)で crowdworks.jp を許可ドメインに追加する必要があります。詳細: https://code.claude.com/docs/en/cloud-environments#network-access
 
