@@ -1,3 +1,6 @@
+## 2026-12-07 08:08 JST (実行エラー・51日連続)
+ネットワークポリシーにより crowdworks.jp への接続が本日もブロックされています(curl: CONNECTトンネル失敗/403、proxy応答: "agent proxy: no rule or network setting allows this host"、host=crowdworks.jp:443)。get_environmentで確認した現行設定も network.type="limited", allowed_hosts=[] のままで変化なし。update_environmentによる許可ドメイン追加は、自動実行中は承認者がいないため過去50日間一度も成功していないことが判明済みのため、今回は再試行していません。51日(7週間超)連続で同じ事象のため、案件検索を実行できませんでした。リポジトリの状態は正常(origin/mainと一致、HEAD detachedの実害なし)でした。解決には、人が「Run now」でこのルーティンをその場で起動して承認するか、環境設定(セッションのタイトルバーの環境メニュー → Edit → Network access)で crowdworks.jp を許可ドメインに追加する必要があります。詳細: https://code.claude.com/docs/en/cloud-environments#network-access
+
 ## 2026-12-06 08:08 JST (実行エラー・50日連続)
 ネットワークポリシーにより crowdworks.jp への接続が本日もブロックされています(curl: CONNECTトンネル失敗/403、proxy応答: "agent proxy: no rule or network setting allows this host"、host=crowdworks.jp:443)。get_environmentで確認した現行設定も network.type="limited", allowed_hosts=[] のままで変化なし。update_environmentでcrowdworks.jp / www.crowdworks.jpの許可追加を試みましたが、「自動実行中は承認者がいないため拒否(Don't retry it)」でした。50日(7週間超)連続で同じ事象のため、案件検索を実行できませんでした。リポジトリの状態は正常(HEAD detachedなし、origin/mainと一致)でした。解決には、人が「Run now」でこのルーティンをその場で起動して承認するか、環境設定(セッションのタイトルバーの環境メニュー → Edit → Network access)で crowdworks.jp を許可ドメインに追加する必要があります。詳細: https://code.claude.com/docs/en/cloud-environments#network-access
 
